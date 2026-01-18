@@ -1,0 +1,59 @@
+{
+  "name": "claude-skills-template",
+  "version": "1.0.0",
+  "description": "Claude Code 技能模板库- 包含开发工具、文档处理、产品管理等多领域技能",
+  "author": "Your Name",
+  "license": "MIT",
+  "homepage": "https://github.com/your-username/claude-skills-template",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/claude-skills-template.git"
+  },
+  "skills": {
+    "development": [
+      "rules/code-review.md",
+      "rules/test-writer.md",
+      "rules/tdd-workflow.md",
+      "rules/debug-helper.md",
+      "rules/refactor-guide.md",
+      "rules/api-design.md",
+      "rules/software-architecture.md",
+      "rules/postgres.md",
+      "rules/rag-builder.md"
+    ],
+    "documents": [
+      "rules/doc-generator.md",
+      "rules/pdf.md",
+      "rules/docx.md",
+      "rules/xlsx.md",
+      "rules/pptx.md"
+    ],
+    "workflow": [
+      "rules/git-workflow.md",
+      "rules/git-worktrees.md",
+      "rules/writing-plans.md",
+      "rules/executing-plans.md",
+      "rules/verification-completion.md"
+    ],
+    "product": [
+      "rules/product-manager.md",
+      "rules/brainstorming.md",
+      "rules/meeting-analyzer.md"
+    ]
+  },
+  "commands": [
+    "commands/plan.md",
+    "commands/review.md",
+    "commands/test.md",
+    "commands/commit.md",
+    "commands/doc.md",
+    "commands/create-pr.md",
+    "commands/fix-issue.md"
+  ],
+  "keywords": [
+    "claude-code",
+    "skills",
+    "development",
+    "productivity"
+  ]
+}

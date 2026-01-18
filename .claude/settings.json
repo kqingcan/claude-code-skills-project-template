@@ -1,0 +1,46 @@
+{
+  "$schema": "https://claude.ai/schemas/settings.json",
+  "version": "1.0",
+
+  "preferences": {
+    "language": "zh-CN",
+    "theme": "auto",
+    "verbosity": "normal"
+  },
+
+  "permissions": {
+    "allowedTools": [
+      "Read",
+      "Write",
+      "Edit",
+      "Bash",
+      "Glob",
+      "Grep",
+      "ListDir"
+    ],
+    "deniedCommands": [
+      "rm -rf /",
+      "sudo rm",
+      "DROP DATABASE"
+    ]
+  },
+
+  "behavior": {
+    "autoFormat": true,
+    "runTestsBeforeCommit": true,
+    "requireConfirmation": {
+      "fileDelete": true,
+      "databaseModify": true,
+      "deployments": true
+    }
+  },
+
+  "context": {
+    "maxTokens": 100000,
+    "autoLoadFiles": [
+      "CLAUDE.md",
+      "package.json",
+      "README.md"
+    ]
+  }
+}

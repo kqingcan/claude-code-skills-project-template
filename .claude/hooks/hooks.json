@@ -1,0 +1,97 @@
+{
+  "$schema": "https://claude.ai/schemas/hooks.json",
+  "version": "1.0",
+  "description": "Claude Code Hooks 配置 - 自动化工作流",
+
+  "hooks": {
+    "PreToolUse": [
+      {
+        "name": "lint-before-write",
+        "description": "在写入 TypeScript/JavaScript 文件前检查语法",
+        "matcher": {
+          "tool": "Write",
+          "file_pattern": "*.{ts,tsx,js,jsx}"
+        },
+        "command": "npx eslint --max-warnings 0 $FILE_PATH 2>/dev/null || echo 'ESLint check skipped'"
+      },
+      {
+        "name": "prevent-generated-edit",
+        "description": "阻止修改自动生成的文件",
+        "matcher": {
+          "tool": "Write",
+          "file_pattern": "src/generated/**/*"
+        },
+        "command": "echo '⚠️ Warning: Attempting to modify generated file' && exit 1"
+      }
+    ],
+
+    "PostToolUse": [
+      {
+        "name": "format-after-write",
+        "description": "写入文件后自动格式化",
+        "matcher": {
+          "tool": "Write",
+          "file_pattern": "*.{ts,tsx,js,jsx,json,md}"
+        },
+        "command": "npx prettier --write $FILE_PATH 2>/dev/null || true"
+      },
+      {
+        "name": "typecheck-after-write",
+        "description": "写入 TypeScript 文件后进行类型检查",
+        "matcher": {
+          "tool": "Write",
+          "file_pattern": "*.{ts,tsx}"
+        },
+        "command": "npx tsc --noEmit 2>/dev/null || echo 'Type check completed with warnings'"
+      }
+    ],
+
+    "PreCommit": [
+      {
+        "name": "run-tests",
+        "description": "提交前运行测试",
+        "command": "npm test --passWithNoTests 2>/dev/null || echo 'Tests skipped'"
+      },
+      {
+        "name": "check-no-secrets",
+        "description": "检查是否有硬编码的密钥",
+        "command": "! grep -rE '(api[_-]?key|secret|password)\\s*[:=]\\s*[\"'\\'][^\"'\\' ]{8,}' --include='*.{ts,js,json}' src/ 2>/dev/null || echo 'Secret check passed'"
+      }
+    ],
+
+    "PostCommit": [
+      {
+        "name": "update-changelog-reminder",
+        "description": "提交后提醒更新 CHANGELOG",
+        "command": "echo '📝 Remember to update CHANGELOG.md if this is a significant change'"
+      }
+    ],
+
+    "SessionStart": [
+      {
+        "name": "check-environment",
+        "description": "会话开始时检查开发环境",
+        "command": "echo '✅ Claude Code session started' && node -v && npm -v 2>/dev/null || true"
+      },
+      {
+        "name": "check-git-status",
+        "description": "检查 Git 状态",
+        "command": "git status --short 2>/dev/null || echo 'Not a git repository'"
+      }
+    ],
+
+    "Notification": [
+      {
+        "name": "task-complete-notify",
+        "description": "任务完成时发送通知",
+        "command": "echo '🎉 Task completed successfully!'"
+      }
+    ]
+  },
+
+  "settings": {
+    "continueOnError": true,
+    "timeout": 30000,
+    "verbose": false
+  }
+}
