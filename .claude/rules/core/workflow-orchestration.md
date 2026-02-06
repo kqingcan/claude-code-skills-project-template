@@ -1,12 +1,12 @@
 ---
 name: workflow-orchestration
-description: 工作流编排指南。定义 Skills 之间的协同关系和使用顺序。
+description: 工作流编排指南。定义 Skills 之间的协同关系和使用顺序，支持多Agent协作编排。
 alwaysApply: true
 ---
 
 # 工作流编排
 
-> 🎯 Skills 协同指南 - 何时使用什么
+> 🎯 Skills 协同指南 - 何时使用什么，如何多Agent协作
 
 ## 工作流决策树
 
@@ -136,3 +136,75 @@ alwaysApply: true
 4. **先审查后提交**：使用 `/review` 自检
 5. **先验证后完成**：用 `@verification-completion` 确认
 6. **完成即更新**：每完成任务立即 `/todo done`
+
+---
+
+## 🤖 多Agent协作编排
+
+> 复杂任务可使用多Agent协作模式，每个Agent专注单一职责
+
+### Agent 角色速查
+
+| Agent | 阶段 | 职责 | 输入 | 输出 |
+|-------|------|------|------|------|
+| **Explorer** | planning | 信息收集 | task_desc | context_report |
+| **Planner** | planning | 任务规划 | context | implementation_plan |
+| **Coder** | execution | 代码实现 | task, plan | code_changes |
+| **Tester** | execution | 测试验证 | code_changes | test_report |
+| **Reviewer** | validation | 代码审查 | changes, tests | review_result |
+| **Documenter** | output | 文档生成 | changes | documentation |
+| **Committer** | output | 代码提交 | all_changes | commit_result |
+| **Debugger** | (按需) | 问题诊断 | error_context | diagnosis |
+
+### 协作模式
+
+```
+顺序模式:A → B → C → D
+并行模式:     A → [B, C] → D
+条件模式:     A → {条件1: B, 条件2: C} → D
+循环模式:     A → B → (失败? → A) → C
+```
+
+### 标准开发流程
+
+```
+┌──────────┐    ┌──────────┐    ┌──────────┐
+│ Explorer │───→│ Planner│───→│  Coder   │
+└──────────┘    └──────────┘    └────┬─────┘
+                │
+                    ┌────────────────┴────────────────┐↓                                 ↓
+              ┌──────────┐                      ┌──────────┐
+              │  Tester  │←─────────────────────│ Debugger │
+              └────┬─────┘(失败时)             └──────────┘
+                   │
+                   ↓
+              ┌──────────┐    ┌───────────┐    ┌───────────┐
+              │ Reviewer │───→│Documenter │───→│ Committer │
+              └──────────┘    └───────────┘    └───────────┘
+```
+
+### 路由规则示例
+
+```yaml
+routing:
+  on_success: "tester"
+  on_failure: "debugger"
+  conditions:
+    - when: "changes.length == 0"
+      goto: "reviewer"
+    - when: "test_report.failed > 0"
+      goto: "coder"
+    - when: "review.score< 7"
+      goto: "coder"
+```
+
+### 使用多Agent协作
+
+|我想要... | 使用 |
+|-----------|------|
+| 设计多Agent工作流 | `/orchestrate` |
+| 查看完整框架 | `@multi-agent-orchestration` |
+| 创建新Agent | `@AGENT_INTERFACE_TEMPLATE` |
+| 使用子代理模式 | `@subagent-development` |
+
+>📚 详细规范: `@multi-agent-orchestration`

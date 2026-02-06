@@ -54,6 +54,7 @@ typecheck: npm run typecheck  # 类型检查
 | `/init` | 🆕 项目初始化（需求→设计→任务） |
 | `/todo` | 🆕 TODO 管理（查看/完成/新增） |
 | `/plan` | 复杂任务规划 |
+| `/orchestrate` | 🆕 多Agent工作流编排 |
 | `/review` | 代码审查 |
 | `/test` | 编写测试 |
 | `/commit` | 生成提交信息 |
@@ -68,77 +69,124 @@ typecheck: npm run typecheck  # 类型检查
 
 ## Skills Index
 
->按需加载，使用 `@` 引用
+> 按需加载，使用 `@` 引用。Skills 已按功能分类到子目录。
 
-###🔥 高频使用（优先加载）
+###📂 目录结构
 
-| Skill | 用途 | 使用频率 |
-|-------|------|----------|
-| `@tdd-workflow` | TDD 红绿重构 | ⭐⭐⭐⭐⭐ |
-| `@code-review` | 代码审查 | ⭐⭐⭐⭐⭐ |
-| `@api-design` | API 设计 | ⭐⭐⭐⭐ |
-| `@debug-helper` | 调试助手 | ⭐⭐⭐⭐ |
-| `@systematic-debugging` | 系统化调试 | ⭐⭐⭐⭐ |
-| `@writing-plans` | 编写计划 | ⭐⭐⭐⭐ |
-| `@executing-plans` | 执行计划 | ⭐⭐⭐⭐ |
+| 目录 | 说明 | 加载策略 |
+|------|------|----------|
+| `core/` | 核心规则 | 始终生效 |
+| `development/` | 开发核心 | 高频使用 |
+| `architecture/` | 架构设计 | 按需加载 |
+| `devops/` | DevOps | 按需加载 |
+| `frontend/` | 前端开发 | 按需加载 |
+| `ai-agent/` | AI Agent | 按需加载 |
+| `documentation/` | 文档生成 | 按需加载 |
+| `templates/` | 模板文件 | 创建时使用 |
+| `optional/` | 可选技能 | 专业场景 |
+
+### 🔥 高频使用（优先加载）
+
+| Skill | 路径 | 用途 |
+|-------|------|------|
+| TDD 工作流 | `@development/tdd-workflow` | 测试驱动开发 |
+| 代码审查 | `@development/code-review` | PR 审查 |
+| 系统调试 | `@development/systematic-debugging` | 根因分析 |
+| 编写计划 | `@development/writing-plans` | 任务规划 |
+| 执行计划 | `@development/executing-plans` | 任务执行 |
+| 项目初始化 | `@development/project-init` | 新项目初始化 |
 
 ---
 
-###🚀 项目管理
-| Skill | 用途 |
-|-------|------|
-| `@project-init` | 🆕 项目初始化流程 |
-| `@todo-manager` | 🆕 TODO 管理 |
-| `@writing-plans` | 编写计划 |
-| `@executing-plans` | 执行计划 |
-| `@brainstorming` | 需求探索 |
+### 🟢 开发核心 (development/)
 
-### 🛠️ 开发核心
-| Skill | 用途 |
-|-------|------|
-| `@tdd-workflow` | TDD 红绿重构 |
-| `@code-review` | 代码审查 |
-| `@systematic-debugging` | 系统化调试 |
-| `@refactor-guide` | 代码重构 |
-| `@test-writer` | 测试编写 |
+| Skill | 路径 | 用途 |
+|-------|------|------|
+| TDD 工作流 | `@development/tdd-workflow` | 红绿重构循环 |
+| 代码审查 | `@development/code-review` | 专业代码审查 |
+| 系统调试 | `@development/systematic-debugging` | 四阶段根因分析 |
+| 重构指南 | `@development/refactor-guide` | 代码结构优化 |
+| 测试编写 | `@development/test-writer` | 编写高质量测试 |
+| 编写计划 | `@development/writing-plans` | 创建实施计划 |
+| 执行计划 | `@development/executing-plans` | 批量执行任务 |
+| 需求探索 | `@development/brainstorming` | 协作式需求分析 |
+| 项目初始化 | `@development/project-init` | 新项目初始化 |
+| TODO管理 | `@development/todo-manager` | 任务追踪管理 |
 
-### 🏗️ 架构设计
-| Skill | 用途 |
-|-------|------|
-| `@software-architecture` | 架构设计 |
-| `@tech-stack-evaluator` | 技术选型 |
-| `@api-design` | API 设计 |
-| `@graphql-design` | GraphQL 设计 |
+### 🏗️ 架构设计 (architecture/)
 
-### 🐳 DevOps
-| Skill | 用途 |
-|-------|------|
-| `@ci-cd` | CI/CD 流水线 |
-| `@docker-guide` | Docker 容器化 |
-| `@observability` | 可观测性 |
-| `@caching-strategy` | 缓存策略 |
+| Skill | 路径 | 用途 |
+|-------|------|------|
+| 软件架构 | `@architecture/software-architecture` | SOLID/Clean架构 |
+| API设计 | `@architecture/api-design` | RESTful API |
+| GraphQL | `@architecture/graphql-design` | GraphQL Schema |
+| 技术选型 | `@architecture/tech-stack-evaluator` | 选型评估 |
+| 缓存策略 | `@architecture/caching-strategy` | 缓存设计 |
 
-###🌐 前端
-| Skill | 用途 |
-|-------|------|
-| `@accessibility` | 无障碍设计 |
-| `@seo-optimization` | SEO 优化 |
-| `@mobile-responsive` | 移动端适配 |
-| `@frontend-design` | UI设计 |
+### 🐳 DevOps (devops/)
 
-### 📄 文档
-| Skill | 用途 |
-|-------|------|
-| `@doc-generator` | 文档生成 |
-| `@pdf` / `@docx` / `@xlsx` | 文档处理 |
+| Skill | 路径 | 用途 |
+|-------|------|------|
+| Docker | `@devops/docker-guide` | 容器化 |
+| CI/CD | `@devops/ci-cd` | 流水线配置 |
+| 可观测性 | `@devops/observability` | 监控告警 |
+| 安全审计 | `@devops/security-audit` | 安全检查 |
+| 数据库| `@devops/postgres` | PostgreSQL |
 
-### 🔒 安全
-| Skill | 用途 |
-|-------|------|
-| `@security-audit` | 安全审计 |
-| `@skill-creator` | 创建 Skill |
+### 🌐 前端 (frontend/)
 
->📚 完整列表: `.claude/rules/` 目录
+| Skill | 路径 | 用途 |
+|-------|------|------|
+| 前端设计 | `@frontend/frontend-design` | UI设计 |
+| 无障碍| `@frontend/accessibility` | a11y |
+| 移动适配 | `@frontend/mobile-responsive` | 响应式 |
+| SEO | `@frontend/seo-optimization` | 搜索优化 |
+| 国际化 | `@frontend/i18n` | 多语言|
+
+### 🤖 AI Agent (ai-agent/)
+
+| Skill | 路径 | 用途 |
+|-------|------|------|
+| 多Agent编排 | `@ai-agent/multi-agent-orchestration` | 工作流编排 |
+| 子代理开发 | `@ai-agent/subagent-development` | 任务分解 |
+| Agent创建 | `@ai-agent/agent-creator` | 创建Agent |
+| 上下文工程 | `@ai-agent/context-engineering` | 上下文优化 |
+| Prompt工程 | `@ai-agent/prompt-engineer` | 提示词设计 |
+| MCP开发 | `@ai-agent/mcp-builder` | MCP服务器|
+| RAG构建 | `@ai-agent/rag-builder` | 检索增强 |
+
+### 📄 文档 (documentation/)
+
+| Skill | 路径 | 用途 |
+|-------|------|------|
+| 文档生成 | `@documentation/doc-generator` | 自动文档 |
+| 变更日志 | `@documentation/changelog-writer` | CHANGELOG |
+| 图表生成 | `@documentation/mermaid-diagrams` | Mermaid图|
+
+### 📋 模板 (templates/)
+
+| Template | 路径 | 用途 |
+|----------|------|------|
+| Skill模板 | `@templates/SKILL_TEMPLATE` | 创建新Skill |
+| Agent模板 | `@templates/AGENT_TEMPLATE` | 创建新Agent |
+| 接口模板 | `@templates/AGENT_INTERFACE_TEMPLATE` | Agent接口定义 |
+
+### 🔄 工作流示例 (workflows/)
+
+| Workflow | 路径 | 用途 |
+|----------|------|------|
+| 功能开发 | `@workflows/feature-development-workflow` | 完整开发流程 |
+
+### ⚡ 可选技能 (optional/)
+
+| Skill | 路径 | 用途 |
+|-------|------|------|
+| 简历生成 | `@optional/resume-generator` | 定制简历 |
+| 会议分析 | `@optional/meeting-analyzer` | 会议纪要 |
+| 发票整理 | `@optional/invoice-organizer` | 财务整理 |
+| 更多... | `@optional/` | 专业场景 |
+
+>📚 完整列表: `.claude/rules/README.md` |各子目录均有README
 
 ---
 
